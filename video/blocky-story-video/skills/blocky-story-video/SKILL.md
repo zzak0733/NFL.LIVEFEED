@@ -71,4 +71,6 @@ ghost, glowing numbers over heads). The `kit/` files are the night look. Ask whi
 - The `neutral` face is a slight smile. Use `scared` or `sad` in tense moments.
 - Keep the music about 9-10 dB under the voice.
 
+For longer videos (about 400 words) read `reference/long-format.md`.
+
 See `reference/prompts.md` for the user's requests in order.
