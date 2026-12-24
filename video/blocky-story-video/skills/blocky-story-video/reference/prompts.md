@@ -22,3 +22,5 @@ Wording lightly cleaned up.
 1. No more mask scripts, be unique.
 2. I like #2, run it. *("Everyone is born with a number on their wrist: how many words they have left.")*
 3. Make it daytime though.
+4. Fix the truck part, why is he standing like that? Make the "3" hover over the mother's head instead of just being on the screen, and change the wrist part to a glowing number over their head. Keep the voice.
+5. *(After hearing 1.3x, 1.4x and 1.5x)* Keep the sound how it was. *(1.2x)*

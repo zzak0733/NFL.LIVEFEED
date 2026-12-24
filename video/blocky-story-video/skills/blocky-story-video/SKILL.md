@@ -63,8 +63,11 @@ miss, offer several one-line ideas instead of another full script.
 The user asked for daytime and for **no more mask stories: each script needs its own idea**.
 `examples/the-last-word/` holds its `world.js`, `main.js`, `mix.py`, script and timing. Copy those over the
 kit's files to start from the daytime look (blue sky, clouds, sun, truck, tapes, tape player, baby scene,
-ghost, glowing wrist numbers). The `kit/` files are the night look. Ask which one if it isn't clear.
-- Numbers or text that matter: give `pose` an `np:[x,y,size]` (screen fractions) so they draw on top. Captions sit at y=.735, so avoid .68-.79.
+ghost, glowing numbers over heads). The `kit/` files are the night look. Ask which one if it isn't clear.
+- Numbers hover over each character's head and move with them (the user rejected fixed on-screen numbers and wrist numbers). `num:` sets one, `ns:` its size, `no:0` hides it. Leave headroom in the framing.
+- Scenes, fade and music scale with the speed saved in `timing.json`, so changing narration speed needs no re-timing.
+- After any jump or fall, bring `lean` back to 0. A leftover tilt looked broken. Check action shots as a frame-by-frame strip.
+- The user compared 1.3x, 1.4x and 1.5x again and stayed with Heart at 1.2x. Other stock voices were rejected.
 - The `neutral` face is a slight smile. Use `scared` or `sad` in tense moments.
 - Keep the music about 9-10 dB under the voice.
 

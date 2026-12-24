@@ -36,4 +36,4 @@ for i,(x,gap) in enumerate(L):
 a=np.concatenate(out);a=a/np.abs(a).max()*.9
 w=wave.open('raw.wav','wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(sr);w.writeframes((a*32767).astype(np.int16).tobytes());w.close()
 subprocess.run(['ffmpeg','-v','error','-y','-i','raw.wav','-af',f'atempo={F}','nar.wav'],check=True)
-json.dump(dict(words=words),open('timing.json','w'));print(f'{voice} {F}x: {off/F:.1f} seconds, {len(words)} words')
+json.dump(dict(words=words,speed=F),open('timing.json','w'));print(f'{voice} {F}x: {off/F:.1f} seconds, {len(words)} words')
