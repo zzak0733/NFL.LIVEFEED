@@ -1,8 +1,9 @@
 # voice untouched + light effects. No music here: the song goes on with stick.sh
 import numpy as np,wave,json
-sr=48000;D=36.4;N=int(sr*D);rng=np.random.default_rng(5);LW={}
+sr=48000;rng=np.random.default_rng(5);LW={}
 for w in json.load(open('timing.json'))['words']:LW.setdefault(w[3],[]).append(w)
 W=lambda l,k:LW[l][k][1]
+E=LW[13][4][2]+1.95;D=E+.05;N=int(sr*D)
 v=np.frombuffer(wave.open('nar.wav').readframes(10**9),np.int16)/32768;v=v[:N];v=np.pad(v,(0,N-len(v)))
 L=np.zeros(N);R=np.zeros(N)
 def put(x,at,g=1,pan=0):
@@ -14,19 +15,20 @@ def bell(f,d=1.6):x=T(d);return(np.sin(2*np.pi*f*x)+.35*np.sin(2*np.pi*f*2.76*x)
 def boom(d=1.6,f=46):x=T(d);return np.sin(2*np.pi*(f*x+6*(1-np.exp(-9*x))))*np.exp(-2.6*x)
 def whoosh(d=.4):x=T(d);return nz(d,500,3000)*np.sin(np.pi*x/d)**2
 def clack(f,d=.3):x=T(d);return(np.sin(2*np.pi*f*x)+.6*np.sin(2*np.pi*f*2.31*x))*np.exp(-26*x)
-for at in(W(0,5),W(1,0),W(1,7),W(2,8),W(3,0),W(4,0),W(4,4),W(4,7),W(5,3),W(6,0),W(7,4),W(8,4),W(12,6)):put(whoosh(),at-.22,.1)
-for i,f in enumerate((1047,1319,1568)):put(bell(f),W(0,5)+.12+i*.07,.05,.3)         # day floats out
+for at in(W(0,7),W(1,0),W(1,7),W(2,8),W(3,0),W(4,0),W(4,4),W(4,7),W(5,3),W(6,0),W(7,4),W(8,4),W(12,6)):put(whoosh(),at-.22,.1)
+for i,f in enumerate((1047,1319,1568)):put(bell(f),W(0,7)+.12+i*.07,.05,.3)         # day floats out
 for i in range(5):put(nz(.07,2000,7000)*np.exp(-T(.07)*40),W(0,14)+i*.07,.1)          # cash
 for i,f in enumerate((1568,1175,880)):put(bell(f),W(0,17)+i*.12,.045,-.2)             # memory floats off
 put(clack(520),W(1,6)-.03,.22);put(bell(1760,1),W(1,6),.04)
 put(clack(480),W(2,7)-.1,.25)
-for a in(W(2,11)-.15,W(2,11)+.02):put(bell(2350,.7),a,.09,.3)                         # bike bell
+for a in(W(2,12)-.15,W(2,12)+.02):put(bell(2350,.7),a,.09,.3)                         # bike bell
 for l,k in((4,2),(4,6)):put(boom(.7,44),W(l,k),.16)
 for k in(11,12):put(clack(1250,.25),W(4,k),.16,.2)                                     # two plates
 put(boom(1.2,40),W(5,7),.18)
 for i in range(7):put(nz(.1,150,1400)*np.exp(-T(.1)*38),W(6,0)+.05+i*.2,.17)          # running
 put(clack(210,.4),W(6,6)-.12,.35);put(nz(.5,700,1900)*np.sin(np.pi*T(.5)/.5)*.5,W(6,6),.08)
 put(clack(600),W(7,3),.2);put(boom(1,42),W(7,6),.32)
+put(nz(1.7,300,1800)*np.sin(np.pi*(T(1.7)/1.7)**1.6)**2,0,.2)                    # wind on the way down
 h=T(.25);hb=np.sin(2*np.pi*52*h)*np.exp(-16*h)
 a=W(8,0)
 while a<W(9,0)-.2:put(hb,a,.42);put(hb,a+.16,.27);a+=.46
@@ -36,6 +38,6 @@ put(boom(1.6,40),W(11,5),.3)
 put(nz(.3,2500,8000)*np.sin(np.pi*T(.3)/.3),W(12,4),.09);put(whoosh(.6),W(12,11)-.35,.11)
 put(clack(430,.4),W(13,3)+.1,.3)
 for i,f in enumerate((1047,1319,1568,2093)):put(bell(f,2),W(13,4)+.45+i*.13,.05,(i-1.5)/4)
-fade=np.interp(np.arange(N)/sr,[0,35.6,36.3],[1,1,0])
+fade=np.interp(np.arange(N)/sr,[0,E-.75,E-.05],[1,1,0])
 o=np.stack([v+np.tanh(q*.5)*fade for q in(L,R)],1);o*=.94/np.abs(o).max()
 z=wave.open('mix.wav','wb');z.setnchannels(2);z.setsampwidth(2);z.setframerate(sr);z.writeframes((o*32767).astype(np.int16).tobytes());z.close()

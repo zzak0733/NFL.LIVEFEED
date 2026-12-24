@@ -241,4 +241,27 @@ export const orb=mkG();{const e=new T.Mesh(new T.SphereGeometry(.3,14,10),new T.
 export const bike=mkG();{const g=bike,r=M(0xe23030,{roughness:.3}),k=M(0x17181f),sv=M(0xb9bec9,{metalness:.5,roughness:.3});const tube=(a,b,R,m)=>{const v=new T.Vector3(...b).sub(new T.Vector3(...a)),o=cyl(g,R,R,v.length(),m,0,0,0,8);o.position.set((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.normalize())};
  g.userData.w=[-1.55,1.55].map(z=>{const w=new T.Group();w.position.set(0,.95,z);g.add(w);const t=new T.Mesh(new T.TorusGeometry(.82,.15,10,24),k);t.rotation.y=Math.PI/2;t.castShadow=true;w.add(t);for(let i=0;i<4;i++){const s=box(w,.05,1.6,.05,sv,0,0,0);s.rotation.x=i*Math.PI/4}return w});
  tube([0,.95,-1.55],[0,2.1,-.7],.1,r);tube([0,2.1,-.7],[0,2.25,1.0],.13,r);tube([0,1,-.1],[0,2.25,1.0],.13,r);tube([0,1,-.1],[0,2.1,-.7],.12,r);tube([0,.95,-1.55],[0,1,-.1],.08,r);tube([0,.95,1.55],[0,3.1,.9],.11,r);box(g,.75,.22,1.05,k,0,2.35,-.75,.1);tube([-.85,3.15,.85],[.85,3.15,.85],.08,sv);for(const s of[-1,1])box(g,.3,.2,.2,k,s*.85,3.15,.85,.06);box(g,.9,.6,.55,M(0xf2c230),0,2.75,1.45,.06)}
+// ---------- the whole city, only for the opening sky shot
+export const city=new T.Group();scene.add(city);export const cars=[];
+{const g=city,m4=new T.Matrix4(),q=new T.Quaternion(),e=new T.Euler(),v=new T.Vector3(),sc=new T.Vector3(),col=new T.Color();
+ const flat=(w,d,c,x,y,z)=>{const m=new T.Mesh(new T.PlaneGeometry(w,d),M(c,{roughness:.95}));m.rotation.x=-Math.PI/2;m.position.set(x,y,z);g.add(m)};
+ flat(1400,1400,0x7cc06a,0,-.6,0);
+ const inst=(geo,mat,L)=>{const im=new T.InstancedMesh(geo,mat,L.length);L.forEach((o,i)=>{e.set(0,o.r||0,0);q.setFromEuler(e);im.setMatrixAt(i,m4.compose(v.set(o.x,o.y,o.z),q,sc.set(o.w,o.h,o.d)));im.setColorAt(i,col.set(o.c))});im.frustumCulled=false;g.add(im);return im};
+ const PX=[-260,-208,-156,-104,-52,52,104,156,208,260],near=(x,z)=>Math.abs(x)<31&&Math.abs(z)<82;
+ for(const x of PX){flat(15,900,0xc9ccd4,x,.2,-150);flat(10,900,0x4a4f5e,x,.26,-150)}
+ for(let z=-560;z<200;z+=95){flat(900,15,0xc9ccd4,0,.22,z+80);flat(900,10,0x4a4f5e,0,.3,z+80)}
+ flat(15,480,0xc9ccd4,0,.2,-330);flat(10,480,0x4a4f5e,0,.28,-330);
+ const facade=(wc)=>cv(128,128,(c,W,H)=>{c.fillStyle='#fff';c.fillRect(0,0,W,H);c.fillStyle=wc;for(let y=0;y<4;y++)for(let x=0;x<4;x++)c.fillRect(x*32+7,y*32+7,18,19)});
+ const roofG=new T.ConeGeometry(.72,1,4);roofG.rotateY(Math.PI/4);const bx=new T.BoxGeometry(1,1,1);
+ const B=[],R=[],TW=[],TT=[],CR=[],TK=[],WC=['#f2e3c4','#e9b98f','#b9d3e8','#f0c5cf','#cfe3bd','#ffffff','#e8d07a'],RC=['#c4553f','#a8433a','#5f6f94','#8a5a48','#d07a3f'],TC=['#8fb4dc','#d9dee8','#e2b48c','#b6a4dc','#93d0c6'];
+ const lots=[];for(let k=-5;k<=5;k++)for(const s of[-1,1])lots.push(k*52+s*(k?16:18));
+ for(const x of lots)for(let z=-540;z<150;z+=19){const cz=((z+560-80)%95+95)%95;if(cz<11||cz>84)continue;if(near(x,z))continue;const dt=Math.exp(-(x*x)/14000-((z+260)**2)/16000);
+  if(rnd()<dt*1.15){const h=22+rnd()*22+dt*70*rnd();TW.push({x,y:h/2,z,w:13+rnd()*4,h,d:13+rnd()*3,c:TC[rnd()*5|0]});TT.push({x,y:h+1,z,w:8,h:2.4,d:8,c:'#6f788c'})}
+  else if(rnd()<.1){for(let i=0;i<5;i++)TK.push({x:x+(rnd()-.5)*13,z:z+(rnd()-.5)*13,q:1.2+rnd()})}
+  else{const h=8+rnd()*7,w=12+rnd()*3;B.push({x,y:h/2,z,w,h,d:11.5,c:WC[rnd()*7|0]});R.push({x,y:h+3,z,w:w+2,h:6,d:14,c:RC[rnd()*5|0]});if(rnd()<.7)TK.push({x:x+(rnd()<.5?-1:1)*10,z:z+6,q:.8+rnd()*.5})}}
+ const fb=facade('#6f8fb0'),ft2=fb.clone();ft2.repeat.set(1.5,4);ft2.needsUpdate=true;
+ inst(bx,new T.MeshStandardMaterial({map:fb,roughness:.8}),B);inst(roofG,M(0xffffff),R);inst(bx,new T.MeshStandardMaterial({map:ft2,roughness:.45}),TW);inst(bx,M(0xffffff),TT);
+ const G=['#4fa85a','#6cc06a','#3f9458','#f09ac0'];inst(new T.IcosahedronGeometry(1,1),M(0xffffff),TK.map(o=>({x:o.x,y:4.6*o.q,z:o.z,w:3.4*o.q,h:3.2*o.q,d:3.4*o.q,c:G[rnd()*4|0]})));inst(bx,M(0x7a5238),TK.map(o=>({x:o.x,y:1.3*o.q,z:o.z,w:.8,h:2.8*o.q,d:.8,c:'#ffffff'})));
+ const cc=['#e23b3b','#f2c230','#ffffff','#3f7fe0','#36b06a','#ff8a3a'];for(const dirn of[-1,1]){const L=[];for(const x of PX)for(let i=0;i<13;i++)L.push({x:x+dirn*2.4,y:1.3,z:-520+i*50+rnd()*26,w:2.6,h:1.7,d:5.2,c:cc[rnd()*6|0]});const im=inst(bx,M(0xffffff,{roughness:.3}),L);const im2=inst(bx,M(0x2a3346),L.map(o=>({...o,y:2.6,w:2.2,h:1.1,d:2.8,c:'#ffffff'})));cars.push([im,im2,dirn])}
+ city.visible=false}
 export const props=[big,tag,paper,cash,orb,bike];
