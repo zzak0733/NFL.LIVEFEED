@@ -1,6 +1,6 @@
 {
-  "name": "Football Live Score 26: NFL scores",
-  "short_name": "LiveScore26",
+  "name": "Endzone Live: NFL scores",
+  "short_name": "Endzone",
   "description": "Live NFL scores, box scores, win probability and the best player in every game.",
   "start_url": "./",
   "scope": "./",
