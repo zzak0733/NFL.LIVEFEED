@@ -31,6 +31,21 @@ e=np.nonzero(np.abs(n2)>.012)[0];n2=n2[max(0,e[0]-960):e[-1]+3000].copy();lead=m
 gp=np.zeros(int(.12*sr));A0=a[:int(c0*sr)].copy();A0[-480:]*=np.linspace(1,0,480);A1=a[int(c1*sr):].copy();A1[:480]*=np.linspace(0,1,480)
 o0=len(A0)/sr+.12-lead;d=(len(A0)+len(gp)*2+len(n2))/sr-c1;a=np.concatenate([A0,gp,n2,gp,A1])
 W=W[:i0]+[[q[0],q[1]+o0,q[2]+o0,2] for q in V]+[[q[0],q[1]+d,q[2]+d,q[3]] for q in W[i1+1:]]
+# whole ending from ONE continuous take
+n3=np.frombuffer(wave.open('v11/t58.wav').readframes(10**8),np.int16)/32768;j3=json.load(open('v11/t58.json'))['alignment'];V=[];cur='';ln=12
+for c,x,y in zip(j3['characters']+[' '],j3['character_start_times_seconds']+[0],j3['character_end_times_seconds']+[0]):
+    if c.isspace():
+        if cur:
+            V.append([cur,cs/Q,ce/Q,ln])
+            if cur[-1]=='.':ln+=1
+        cur=''
+    else:
+        if not cur:cs=x
+        cur+=c;ce=y
+i0=min(i for i,q in enumerate(W) if q[3]==12);c0=quiet(W[i0-1][2]+.02,W[i0][1]+.03);b0=W[i0-7][1]
+n3=n3*rm(a[int(b0*sr):int(c0*sr)])/rm(n3);e=np.nonzero(np.abs(n3)>.012)[0];st=max(0,e[0]-960);n3=n3[st:e[-1]+6000].copy();n3[:480]*=np.linspace(0,1,480);n3[-3000:]*=np.linspace(1,0,3000)
+A0=a[:int(c0*sr)].copy();A0[-960:]*=np.linspace(1,0,960);o0=len(A0)/sr+.15-st/sr;a=np.concatenate([A0,np.zeros(int(.15*sr)),n3])
+W=W[:i0]+[[q[0],q[1]+o0,q[2]+o0,q[3]] for q in V]
 h=240;env=np.array([np.sqrt((a[k:k+h]**2).mean()) for k in range(0,len(a)-h,h)]);qt=env<env.max()*.012;P=[];k=0
 while k<len(qt):
     if qt[k]:
@@ -39,7 +54,7 @@ while k<len(qt):
         if (e-k)*h/sr>.1:P.append((k*h/sr,e*h/sr))
         k=e
     else:k+=1
-big={0:.8,1:.8,2:.75,5:.9,7:.7,8:.55,9:1.15,10:.75,11:1.2,12:.95};out=[];pos=0;sh=[]
+big={0:.8,1:.8,2:.75,5:.9,7:.7,8:.55,9:1.15,10:.75,11:1.05,12:.55,13:.85,14:.9,15:.6,16:.8};out=[];pos=0;sh=[]
 for s,e in P:
     c=(s+e)/2;pv=[q for q in W if (q[1]+q[2])/2<c];nx=[q for q in W if (q[1]+q[2])/2>c]
     if not pv or not nx:continue
@@ -54,6 +69,6 @@ out.append(a[int(pos*sr):].copy())
 for x in out[1:]:
     m=min(480,len(x));x[:m]*=np.linspace(0,1,m)
 o=np.concatenate([np.zeros(int(.3*sr))]+out);f=lambda t:t+.3+sum(d for c,d in sh if c<t)
-n=[[re.sub(r'[.,:"?!]','',q[0]),round(f(q[1])/TE,3),round(f(q[2])/TE,3),q[3]] for q in W];json.dump(dict(words=n,speed=1.12),open('v8/timing.json','w'))
-subprocess.run(['ffmpeg','-v','error','-y','-f','s16le','-ar','48000','-ac','1','-i','-','-f','lavfi','-i','anoisesrc=color=brown:sample_rate=48000:amplitude=0.02:seed=4','-filter_complex','[1]highpass=f=120,lowpass=f=5000,volume=-16dB[n];[0]asplit[d][w];[w]aecho=0.8:0.7:17|29|43:0.10|0.07|0.05,volume=0.3[r];[d][r][n]amix=inputs=3:duration=first:normalize=0,loudnorm=I=-14.1:TP=-1.2','-ar','48000','-ac','1','-b:a','192k','v8/B-45.mp3'],input=(o*32767).clip(-32767,32767).astype(np.int16).tobytes(),check=True)
+n=[[re.sub(r'[.,:"?!]','',q[0]),round(f(q[1])/TE,3),round(f(q[2])/TE,3),q[3]] for q in W];json.dump(dict(words=n,speed=1.12),open('v11/timing.json','w'))
+subprocess.run(['ffmpeg','-v','error','-y','-f','s16le','-ar','48000','-ac','1','-i','-','-f','lavfi','-i','anoisesrc=color=brown:sample_rate=48000:amplitude=0.02:seed=4','-filter_complex','[1]highpass=f=120,lowpass=f=5000,volume=-16dB[n];[0]asplit[d][w];[w]aecho=0.8:0.7:17|29|43:0.10|0.07|0.05,volume=0.3[r];[d][r][n]amix=inputs=3:duration=first:normalize=0,loudnorm=I=-14.1:TP=-1.2','-ar','48000','-ac','1','-b:a','192k','v11/voice.mp3'],input=(o*32767).clip(-32767,32767).astype(np.int16).tobytes(),check=True)
 print('%.1fs'%(len(o)/sr/TE),'%d wpm'%(len(n)/n[-1][2]*60))
