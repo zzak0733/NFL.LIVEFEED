@@ -59,4 +59,13 @@ miss, offer several one-line ideas instead of another full script.
   knocks, footsteps, heartbeat. At the hug the drone stops and the tune turns major with soft chords.
 - **Final narration:** `reference/the-masks-narration.mp3`. Regenerating gives the same voice with tiny timing differences.
 
+## Daytime version: "The Last Word" (second video)
+The user asked for daytime and for **no more mask stories: each script needs its own idea**.
+`examples/the-last-word/` holds its `world.js`, `main.js`, `mix.py`, script and timing. Copy those over the
+kit's files to start from the daytime look (blue sky, clouds, sun, truck, tapes, tape player, baby scene,
+ghost, glowing wrist numbers). The `kit/` files are the night look. Ask which one if it isn't clear.
+- Numbers or text that matter: give `pose` an `np:[x,y,size]` (screen fractions) so they draw on top. Captions sit at y=.735, so avoid .68-.79.
+- The `neutral` face is a slight smile. Use `scared` or `sad` in tense moments.
+- Keep the music about 9-10 dB under the voice.
+
 See `reference/prompts.md` for the user's requests in order.

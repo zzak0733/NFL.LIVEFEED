@@ -17,3 +17,8 @@ Wording lightly cleaned up.
 14. Can I hear those in 1.2x?
 15. Go with Heart at 1.2x and make the video.
 16. Remember everything: every prompt, the voice, everything you did in that video.
+
+# The Last Word
+1. No more mask scripts, be unique.
+2. I like #2, run it. *("Everyone is born with a number on their wrist: how many words they have left.")*
+3. Make it daytime though.
