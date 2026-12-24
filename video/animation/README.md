@@ -21,9 +21,5 @@ Setup: `npm install` (Playwright and ffmpeg must also be available).
 
 `outfit.ttf` is the Outfit font from Google Fonts (SIL Open Font License).
 
-## the-masks/
-Source for `video/the-masks.mp4`. Its `world.js` is the newest version of the kit: it adds
-masks, blank faces, noses, a larger cast, and dining room, classroom, stairs, bathroom,
-hallway and baby sets. Run `npm install` in that folder, then use `render.js` as above.
-`say.py` made the narration (Kokoro, voice "Heart", played at 1.2x) and `mix.py` the soundtrack.
-The user liked this story and picked this voice and speed.
+## Newer version
+`../blocky-story-video/` has the current kit, the chosen voice and the full recipe from "The Masks". Start there.
