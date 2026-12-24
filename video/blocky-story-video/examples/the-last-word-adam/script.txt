@@ -1,19 +1,19 @@
-In this town, everyone is born with a glowing number over their head. That's how many words you have left.|.35
-And when it hits zero, you die.|.5
-So nobody here talks much. We nod. We point. We write things down.|.4
-But my mom was different. She hadn't said a single word to me in six years.|.4
-I could see her number. It was three.|.5
-Other moms said good morning. Other moms said I love you.|.3
-Mine just looked at me, and shook her head.|.4
-I thought she hated me.|.55
-One day, I finally snapped. "You have three words left! Just say it!"|.5
-She started crying. But she still didn't say anything.|.4
-So I ran out the door, and into the street.|.35
-I didn't see the truck.|.4
+In this town, everyone is born with a glowing number over their head. That's how many words you have left.|.2
+And when it hits zero, you die.|.4
+So nobody here talks much. We nod. We point. We write things down.|.35
+But my mom was different. She hadn't said a single word to me in six years.|.3
+I could see her number. It was three.|.4
+Other moms said good morning. Other moms said I love you.|.25
+Mine just looked at me, and shook her head.|.3
+I thought she hated me.|.45
+One day, I finally snapped. "You have three words left! Just say it!"|.4
+She started crying. But she still didn't say anything.|.35
+So I ran out the door, and into the street.|.3
+I didn't see the truck.|.2
 But she did.|.35
-"Behind you! Run!"|.45
-I jumped. The truck missed me by an inch.|.5
+"Behind you! Run!"|.4
+I jumped. The truck missed me by an inch.|.4
 But when I turned around, my mom was on the ground. And her number was zero.|.8
-The next day, I found a box under her bed, full of old tapes.|.4
+The next day, I found a box under her bed, full of old tapes.|.35
 On every single one, she was singing me to sleep.|.6
 She didn't run out of words. She gave them all to me.|0
